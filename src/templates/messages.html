@@ -1,0 +1,16 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Messages</h1>
+<div class="card"><form method="POST">
+  <div class="field"><label>To</label><select name="recipient_id"><option value="">Select...</option>{% for u in users %}<option value="{{ u.id }}">{{ u.username }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Subject</label><input name="subject"></div>
+  <div class="field"><label>Message</label><textarea name="body" rows="3" required></textarea></div>
+  <button class="btn" type="submit">Send</button>
+</form></div>
+<div class="card"><h2 style="font-size:1rem;margin-bottom:.75rem;">Inbox</h2>
+<table><tr><th>Subject</th><th>Body</th><th>Received</th></tr>
+{% for m in messages %}<tr><td>{{ m.subject or '(no subject)' }}</td><td>{{ m.body[:60] }}</td><td>{{ m.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

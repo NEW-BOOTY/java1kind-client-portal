@@ -1,0 +1,7 @@
+-- Copyright © Devin B. Royal. All Rights Reserved.
+-- Client Portal Platform Initial Migration
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT DEFAULT 'client', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS projects (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, description TEXT, client_id INTEGER REFERENCES users(id), status TEXT DEFAULT 'active', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, sender_id INTEGER REFERENCES users(id), recipient_id INTEGER REFERENCES users(id), subject TEXT, body TEXT NOT NULL, is_read BOOLEAN DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS invoices (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER REFERENCES projects(id), client_id INTEGER REFERENCES users(id), amount REAL NOT NULL, status TEXT DEFAULT 'unpaid', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+-- Copyright © Devin B. Royal. All Rights Reserved.

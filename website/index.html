@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Portal Platform — JAVA1KIND™</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#070707;color:#e8e2d0;line-height:1.6;text-align:center}
+a{color:#e3c565}.wrap{max-width:1060px;margin:0 auto;padding:0 1.25rem}
+.brand{width:180px;max-width:60%;margin:2rem auto .5rem;display:block;border-radius:10px;border:1px solid #c9a227}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#a8a8a8;font-size:.75rem;font-family:system-ui,sans-serif}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);color:#e3c565;margin:.3rem 0;line-height:1.05}
+.tag{max-width:680px;margin:0 auto 1.5rem;color:#cfcfcf;font-size:1.1rem}
+.arch{width:min(420px,88vw);aspect-ratio:3/4.1;margin:0 auto;border:3px solid #c9a227;border-bottom:none;border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 0 70px rgba(201,162,39,.35),inset 0 0 0 8px #070707}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.step{height:14px;background:linear-gradient(#c9a227,#7a6214);width:min(520px,94vw);margin:0 auto;border-radius:3px}
+.btn{display:inline-block;background:#b91c1c;color:#fff;font-family:system-ui,sans-serif;font-weight:700;padding:.75rem 1.4rem;border-radius:999px;text-decoration:none;margin:1.4rem .35rem 0}
+.btn.ghost{background:transparent;border:1px solid #c9a227;color:#e3c565}
+h2{color:#e3c565;font-size:1.9rem;margin:3rem 0 1rem}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;text-align:left}
+.door{background:#141414;border:1px solid #444;border-top:none;border-radius:120px 120px 12px 12px;padding:2.6rem 1.2rem 1.2rem;position:relative}
+.door:before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#c9a227;box-shadow:0 0 12px #c9a227}
+.door p{margin:0;color:#d7d7d7}
+.note,.run{max-width:760px;margin:1.5rem auto;color:#c9c9c9;text-align:left}
+pre{background:#111;border:1px solid #333;border-radius:10px;padding:1rem;overflow:auto;text-align:left;color:#e3c565}
+code{color:#e3c565}
+.keyhole{max-width:720px;margin:0 auto;background:#141414;border:1px solid #c9a227;border-radius:18px;padding:2rem 1.5rem;position:relative}
+.keyhole:before{content:"";display:block;width:34px;height:34px;border-radius:50%;background:#070707;border:3px solid #c9a227;margin:0 auto .4rem}
+.keyhole:after{content:"";display:block;width:12px;height:34px;background:#070707;border:3px solid #c9a227;border-top:none;margin:-18px auto 1rem;clip-path:polygon(0 0,100% 0,75% 100%,25% 100%)}
+table{margin:1rem auto;border-collapse:collapse;min-width:min(420px,90%)}th,td{border:1px solid #444;padding:.65rem 1rem}th{color:#e3c565;background:#1a1a1a}
+footer{border-top:1px solid #333;margin-top:3.5rem;padding:1.6rem 1rem;color:#a8a8a8;font-family:system-ui,sans-serif;font-size:.9rem}
+</style></head><body><div class="wrap">
+<img class="brand" src="assets/brand.webp" alt="JAVA1KIND">
+<p class="eyebrow">JAVA1KIND™ White-Label Micro-SaaS · J1K-MS-CPP-004 · Version 1.0.0</p>
+<h1>Client Portal Platform</h1>
+<p class="tag">Self-hosted client portal — an admin manages clients, projects, and invoices; clients see their own work and can message you.</p>
+<div class="arch"><img src="assets/hero.webp" alt="Golden portal doorway with silver light streaming through its arch"></div><div class="step"></div>
+<p><a class="btn" href="mailto:Java1kind@programmer.net?subject=Client%20Portal%20Platform">Contact to license</a><a class="btn ghost" href="#pricing">Pricing</a></p>
+
+<h2>What it does</h2>
+<div class="doors">
+<div class="door"><p>First-run admin setup with separate admin and client roles</p></div>
+<div class="door"><p>Admin creates client accounts, projects, and invoices</p></div>
+<div class="door"><p>Clients see only their own projects and invoices</p></div>
+<div class="door"><p>Built-in messaging between portal users, with unread counts on the dashboard</p></div>
+<div class="door"><p>Role-scoped dashboard: portfolio totals for admins, own-work totals for clients</p></div>
+<div class="door"><p>White-label branding via the BRAND_NAME environment variable</p></div>
+</div>
+<p class="note">Invoices are records with amounts and unpaid status in this release; the portal does not process payments.</p>
+
+<h2>How it runs</h2><div class="run">
+<p>Self-hosted Python (3.9+) and Flask with a local SQLite database. No Docker required. Data stays on the machine you run it on, under <code>~/.java1kind/J1K-MS-CPP-004/</code> by default (override with <code>DATA_DIR</code>).</p>
+<pre>./install.sh
+./start.sh
+# Open http://localhost:5104 and complete the first-run setup</pre>
+<p>Configuration via environment variables: <code>SECRET_KEY</code>, <code>BRAND_NAME</code>, <code>DATABASE_URL</code>, <code>DATA_DIR</code>, <code>PORT</code> (default 5104).</p></div>
+
+<h2 id="pricing">Pricing</h2>
+<div class="keyhole">
+<p>Client Portal Platform is included in the <strong>White-Label Micro-SaaS Collection</strong>:</p>
+<table><tr><th>Collection tier</th><th>Price</th></tr>
+<tr><td>Intro</td><td>$32</td></tr><tr><td>Pro</td><td>$64</td></tr><tr><td>Commercial</td><td>$129</td></tr></table>
+<p>For standalone white-label licensing of this application, contact <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a>.</p>
+</div>
+
+<h2>Contact</h2><p>Licensing and support: <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a></p>
+<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</div>
+<footer>Copyright © 2026 Devin B. Royal. All Rights Reserved.</footer>
+</body></html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

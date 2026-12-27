@@ -1,0 +1,14 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Invoices</h1>
+{% if current_user.role == 'admin' %}<div class="card"><form method="POST" class="form-row">
+  <div class="field"><label>Client</label><select name="client_id"><option value="">Select...</option>{% for c in client_list %}<option value="{{ c.id }}">{{ c.username }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Amount ($)</label><input name="amount" type="number" step="0.01" required></div>
+  <div class="field" style="align-self:flex-end"><button class="btn" type="submit">Create</button></div>
+</form></div>{% endif %}
+<div class="card"><table><tr><th>ID</th><th>Amount</th><th>Status</th><th>Created</th></tr>
+{% for i in invoices %}<tr><td>{{ i.id }}</td><td>${{ "%.2f"|format(i.amount) }}</td><td>{{ i.status }}</td><td>{{ i.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

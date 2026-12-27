@@ -1,0 +1,14 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stat-grid">
+  <div class="stat"><div class="num">{{ stats.clients }}</div><div class="label">Clients</div></div>
+  <div class="stat"><div class="num">{{ stats.projects }}</div><div class="label">Projects</div></div>
+  <div class="stat"><div class="num">{{ stats.active }}</div><div class="label">Active</div></div>
+  <div class="stat"><div class="num">{{ stats.invoices }}</div><div class="label">Invoices</div></div>
+  <div class="stat"><div class="num">{{ stats.unpaid }}</div><div class="label">Unpaid</div></div>
+  <div class="stat"><div class="num">{{ stats.unread }}</div><div class="label">Unread Msgs</div></div>
+</div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->

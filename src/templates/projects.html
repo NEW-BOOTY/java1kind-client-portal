@@ -1,0 +1,14 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Projects</h1>
+{% if current_user.role == 'admin' %}<div class="card"><form method="POST" class="form-row">
+  <div class="field"><label>Name</label><input name="name" required></div>
+  <div class="field"><label>Client</label><select name="client_id"><option value="">Select...</option>{% for c in client_list %}<option value="{{ c.id }}">{{ c.username }}</option>{% endfor %}</select></div>
+  <div class="field" style="align-self:flex-end"><button class="btn" type="submit">Create</button></div>
+</form></div>{% endif %}
+<div class="card"><table><tr><th>Name</th><th>Status</th><th>Created</th></tr>
+{% for p in projects %}<tr><td>{{ p.name }}</td><td>{{ p.status }}</td><td>{{ p.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
